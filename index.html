@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seu Novo Marido! - Marketplace de Serviços Domésticos</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS customizado -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-tools"></i>
+                    <span>Seu Novo Marido!</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#home">Início</a>
+                    <a href="#servicos">Serviços</a>
+                    <a href="#sobre">Sobre</a>
+                    <a href="#contato">Contato</a>
+                    <button id="favoritosBtn" class="btn-favoritos">
+                        <i class="fas fa-heart"></i>
+                        Favoritos (<span id="contadorFavoritos">0</span>)
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Seu Novo Marido está aqui!</h1>
+                <p>Facilite sua vida com serviços domésticos confiáveis e rápidos. Encontre o profissional ideal para resolver qualquer problema em sua casa.</p>
+                <button class="btn-primary" onclick="scrollToSection('servicos')">
+                    <i class="fas fa-search"></i>
+                    Encontrar Serviços
+                </button>
+            </div>
+            <div class="hero-image">
+                <i class="fas fa-home"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Filtros e Busca -->
+    <section id="servicos" class="filtros-section">
+        <div class="container">
+            <h2>Nossos Serviços</h2>
+            
+            <!-- Barra de Busca -->
+            <div class="busca-container">
+                <div class="busca-input">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="barraBusca" placeholder="Buscar serviços...">
+                </div>
+            </div>
+
+            <!-- Filtros -->
+            <div class="filtros-container">
+                <div class="filtros">
+                    <button class="filtro-btn active" data-categoria="todos">
+                        <i class="fas fa-th"></i>
+                        Todos
+                    </button>
+                    <button class="filtro-btn" data-categoria="eletrica">
+                        <i class="fas fa-bolt"></i>
+                        Elétrica
+                    </button>
+                    <button class="filtro-btn" data-categoria="hidraulica">
+                        <i class="fas fa-faucet"></i>
+                        Hidráulica
+                    </button>
+                    <button class="filtro-btn" data-categoria="montagem">
+                        <i class="fas fa-screwdriver-wrench"></i>
+                        Montagem
+                    </button>
+                    <button class="filtro-btn" data-categoria="pintura">
+                        <i class="fas fa-paint-roller"></i>
+                        Pintura
+                    </button>
+                    <button class="filtro-btn" data-categoria="limpeza">
+                        <i class="fas fa-broom"></i>
+                        Limpeza
+                    </button>
+                </div>
+
+                <!-- Ordenação -->
+                <div class="ordenacao">
+                    <select id="ordenarPor">
+                        <option value="popular">Mais Popular</option>
+                        <option value="preco-menor">Menor Preço</option>
+                        <option value="preco-maior">Maior Preço</option>
+                        <option value="promocao">Promoções</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cards de Serviços -->
+    <section class="servicos-grid">
+        <div class="container">
+            <div id="servicosContainer" class="grid-container">
+                <!-- Cards serão gerados dinamicamente via JavaScript -->
+            </div>
+            
+            <!-- Mensagem quando não há resultados -->
+            <div id="semResultados" class="sem-resultados hidden">
+                <i class="fas fa-search"></i>
+                <h3>Nenhum serviço encontrado</h3>
+                <p>Tente ajustar os filtros ou buscar por outro termo.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Sobre -->
+    <section id="sobre" class="sobre-section">
+        <div class="container">
+            <div class="sobre-container">
+                <div class="sobre-content">
+                    <h2>Sobre o Seu Novo Marido!</h2>
+                    <p>Nascemos da necessidade real de conectar pessoas que precisam de serviços domésticos com profissionais qualificados e confiáveis.</p>
+                    <p>Nossa missão é facilitar sua vida, oferecendo uma plataforma onde você encontra o "marido de aluguel" perfeito para resolver qualquer problema em sua casa, desde pequenos reparos até projetos mais complexos.</p>
+                    <div class="sobre-features">
+                        <div class="feature">
+                            <i class="fas fa-shield-alt"></i>
+                            <h4>Profissionais Verificados</h4>
+                            <p>Todos os nossos prestadores passam por rigorosa verificação</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-clock"></i>
+                            <h4>Atendimento Rápido</h4>
+                            <p>Resposta em até 2 horas para emergências</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-star"></i>
+                            <h4>Qualidade Garantida</h4>
+                            <p>Satisfação garantida ou seu dinheiro de volta</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="sobre-image">
+                    <i class="fas fa-users"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos -->
+    <section class="depoimentos-section">
+        <div class="container">
+            <h2>O que nossos clientes dizem</h2>
+            <div class="depoimentos-grid">
+                <div class="depoimento">
+                    <div class="depoimento-content">
+                        <div class="estrelas">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"Excelente serviço! O profissional chegou no horário e resolveu meu problema elétrico rapidamente. Super recomendo!"</p>
+                        <div class="cliente">
+                            <i class="fas fa-user-circle"></i>
+                            <div>
+                                <h4>Maria Silva</h4>
+                                <span>São Paulo, SP</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="depoimento">
+                    <div class="depoimento-content">
+                        <div class="estrelas">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"Montaram meus móveis com perfeição e ainda limparam tudo. Atendimento nota 10!"</p>
+                        <div class="cliente">
+                            <i class="fas fa-user-circle"></i>
+                            <div>
+                                <h4>João Santos</h4>
+                                <span>Rio de Janeiro, RJ</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="depoimento">
+                    <div class="depoimento-content">
+                        <div class="estrelas">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"Precisava de um reparo hidráulico urgente e eles resolveram no mesmo dia. Preço justo e qualidade excelente!"</p>
+                        <div class="cliente">
+                            <i class="fas fa-user-circle"></i>
+                            <div>
+                                <h4>Ana Costa</h4>
+                                <span>Belo Horizonte, MG</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contato" class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-tools"></i>
+                        <span>Seu Novo Marido!</span>
+                    </div>
+                    <p>Facilitando sua vida com serviços domésticos confiáveis e rápidos.</p>
+                    <div class="redes-sociais">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contato</h3>
+                    <div class="contato-info">
+                        <div class="contato-item">
+                            <i class="fas fa-phone"></i>
+                            <span>(11) 9999-8888</span>
+                        </div>
+                        <div class="contato-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>contato@seunovomarido.com.br</span>
+                        </div>
+                        <div class="contato-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>São Paulo, SP</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Serviços</h3>
+                    <ul>
+                        <li><a href="#servicos">Elétrica</a></li>
+                        <li><a href="#servicos">Hidráulica</a></li>
+                        <li><a href="#servicos">Montagem</a></li>
+                        <li><a href="#servicos">Pintura</a></li>
+                        <li><a href="#servicos">Limpeza</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Links Úteis</h3>
+                    <ul>
+                        <li><a href="#sobre">Sobre Nós</a></li>
+                        <li><a href="#servicos">Como Funciona</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                        <li><a href="#">Termos de Uso</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Seu Novo Marido! Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Orçamento -->
+    <div id="modalOrcamento" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Solicitar Orçamento</h3>
+                <button class="modal-close" onclick="fecharModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <form id="formOrcamento">
+                    <div class="servico-selecionado">
+                        <h4 id="nomeServicoModal">Serviço Selecionado</h4>
+                        <p id="descricaoServicoModal">Descrição do serviço</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="nomeCliente">Nome Completo *</label>
+                        <input type="text" id="nomeCliente" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="telefoneCliente">Telefone *</label>
+                        <input type="tel" id="telefoneCliente" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="emailCliente">E-mail</label>
+                        <input type="email" id="emailCliente">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="enderecoCliente">Endereço *</label>
+                        <textarea id="enderecoCliente" rows="2" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="detalhesServico">Detalhes do Serviço</label>
+                        <textarea id="detalhesServico" rows="4" placeholder="Descreva em detalhes o que precisa ser feito..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="preferenceData">Preferência de Data</label>
+                        <input type="date" id="preferenceData">
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="fecharModal()">Cancelar</button>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-paper-plane"></i>
+                            Enviar Solicitação
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Favoritos -->
+    <div id="modalFavoritos" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Meus Favoritos</h3>
+                <button class="modal-close" onclick="fecharModalFavoritos()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="listaFavoritos"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
